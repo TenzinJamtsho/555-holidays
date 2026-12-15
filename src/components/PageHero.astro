@@ -1,8 +1,9 @@
 ---
 /* Inner-page hero: photo, navigation, breadcrumb, title and intro */
 import Nav from './Nav.astro';
+import { altOf } from '../lib/site.js';
 interface Props { img: string; alt?: string; title: string; sub?: string; crumbs?: [string, string?][]; page?: string; short?: boolean }
-const { img, alt = '', title, sub, crumbs = [], page, short = false } = Astro.props;
+const { img, alt = altOf(img), title, sub, crumbs = [], page, short = false } = Astro.props;
 ---
 <header class="phero" style={short ? 'height:clamp(300px,42vh,420px)' : undefined}>
   <img src={img} alt={alt} fetchpriority="high">

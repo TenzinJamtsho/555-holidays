@@ -18,7 +18,57 @@ export const isPh = s => /^\[.*\]$/.test(String(s).trim());
 /** plain text for meta tags and structured data: placeholders removed */
 export const plain = s => String(s ?? '').replace(/<[^>]+>/g, '').replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim();
 
-export const img = n => `/images/${n}.jpg`;
+/** page images are WebP; the original JPEGs stay for social-media previews (see Base.astro) */
+export const img = n => `/images/${n}.webp`;
+/** a 640px-wide copy for cards and thumbnails */
+export const imgSm = n => `/images/${n}-640.webp`;
+/** srcset + sizes for card images: phones and small cards get the 640px copy */
+export const cardImg = (n, sizes = '(max-width: 760px) 92vw, 440px') => `srcset="${imgSm(n)} 640w, ${img(n)} 1280w" sizes="${sizes}"`;
+/** What each photo shows: used as alt text (image search and screen readers).
+    Add a line here whenever a new photo is added to public/images. */
+export const ALT = {
+  'about-1': 'Punakha Dzong with purple jacaranda trees in bloom',
+  'about-2': 'The 108 chortens at Dochula Pass among tall trees',
+  'bloom-cta': 'Snow-capped Himalayan peaks above dark ridges in Bhutan',
+  'bloom-hero': 'Snow-capped Jomolhari above brown Himalayan ridges',
+  'contact': 'Rinpung Dzong above the green Paro valley under dramatic clouds',
+  'dest-bumthang': 'The town of Jakar spread across the wide Bumthang valley',
+  'dest-paro': 'The golden roofs of a dzong in the Paro valley',
+  'dest-phobjikha': 'The wide glacial Phobjikha valley',
+  'dest-punakha': 'Punakha Dzong beside the river, with jacaranda trees in bloom',
+  'dest-thimphu': 'The giant Buddha Dordenma statue on a hillside above Thimphu',
+  'exp-craft': 'A Bhutanese weaver at a traditional loom with purple silk threads',
+  'exp-dress2': 'Bhutanese boys in gho sitting on a stone wall',
+  'exp-farmhouse': 'A traditional Bhutanese farmhouse beneath snow-capped peaks',
+  'exp-kira': 'Bhutanese women wearing colourful kira and tego',
+  'exp-lamps': 'Rows of butter lamps at the Memorial Chorten in Thimphu',
+  'exp-market': 'Stalls of rice, cheese and dried goods at the Centenary Farmers Market in Thimphu',
+  'exp-night': 'Norzin Lam, the main street of Thimphu, lit up at night',
+  'exp-raft': 'Rafters paddling white water on the river in Punakha',
+  'exp-stars': 'A starry night sky over snow-capped Himalayan peaks',
+  'fest-laya': 'A Layap girl in a conical bamboo hat at the Royal Highland Festival',
+  'fest-rhodo': 'Pink rhododendrons in bloom at Dochula Pass',
+  'gal-1': 'The snowy summit of Jomolhari rising above dark ridges',
+  'gal-2': 'Tall white prayer flags in a valley',
+  'gal-3': 'Bhutanese archers in gho with their bows',
+  'gal-4': 'Trongsa Dzong on a forested ridge',
+  'hero': "Tiger's Nest monastery on a cliff face above the Paro valley",
+  'homestays3': 'A stone and timber farmhouse homestay with a garden',
+  'hotstone': 'A wooden hot-stone bath scattered with flowers beside a window',
+  'monks-hero': 'Snow peaks of the eastern Himalaya behind dark ridges, with prayer flags on a rock',
+  'pkg-adventure': 'Gasa Dzong on a hillside under a blue sky',
+  'pkg-cultural': 'Monks in red robes in a dzong courtyard',
+  'pkg-festival': 'A masked dancer in a bright costume at the Jakar Tshechu',
+  'pkg-trek': 'Snow-capped Jomolhari above brown Himalayan ridges',
+  'pkg-wildlife': 'Black-necked cranes in Bhutan',
+  'rev-1': "Tiger's Nest seen across the valley from the hiking trail",
+  'rev-2': 'A small white temple in the forest on the trail above Paro',
+  'rev-3': 'Young monks in red robes sitting together on a lawn',
+  'why': 'Forested hills and a wide valley in western Bhutan',
+};
+/** alt text for an image name or path such as "dest-paro" or "/images/dest-paro.webp" */
+export const altOf = src => ALT[String(src).replace(/^.*\//, '').replace(/\.(jpg|webp)$/, '')] || '';
+
 export const abs = path => SITE_URL + path;
 export const waLink = text => `https://wa.me/${C.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}`;
 export const mailLink = (subject, body) => `mailto:${C.email}?subject=${encodeURIComponent(subject || 'Trip enquiry')}${body ? '&body=' + encodeURIComponent(body) : ''}`;
@@ -68,14 +118,14 @@ const small = (svg, css) => svg.replace('<svg', `<svg style="${css}"`);
 /* ---------- card templates (return HTML strings) ---------- */
 export const R = {
   cat: c => `<article class="cat rv">
-      <a class="pcard" href="${U.tours}#${c.key}" aria-label="${esc(c.name)} tours"><img src="${img(c.img)}" alt="" loading="lazy"></a>
+      <a class="pcard" href="${U.tours}#${c.key}" aria-label="${esc(c.name)} tours"><img src="${img(c.img)}" ${cardImg(c.img)} alt="${esc(altOf(c.img))}" loading="lazy"></a>
       <h3 class="h3">${esc(c.name)}</h3><p>${esc(c.text)}</p>
       <a class="see" href="${U.tours}#${c.key}">View tours ${small(I.right, 'width:14px;height:14px')}</a></article>`,
 
   dep: f => {
     const href = f.tour ? U.tour(f.tour) : `${U.contact}?interest=${encodeURIComponent(f.name)}`;
     return `<article class="dep rv" id="${f.slug}">
-      <div class="im"><img src="${img(f.img)}" alt="" loading="lazy"><span class="chip green">Customisable</span></div>
+      <div class="im"><img src="${img(f.img)}" ${cardImg(f.img)} alt="${esc(altOf(f.img))}" loading="lazy"><span class="chip green">Customisable</span></div>
       <div class="body">
         <div class="date">${f.start ? `<time datetime="${f.start}">${ph(f.dates)}</time>` : ph(f.dates)}</div>
         <h3>${esc(f.name)}</h3>
@@ -102,20 +152,20 @@ export const R = {
   },
 
   tour: t => `<article class="tcard rv">
-      <a class="pcard" href="${U.tour(t.slug)}" aria-label="${esc(t.name)}"><img src="${img(t.img)}" alt="" loading="lazy">
+      <a class="pcard" href="${U.tour(t.slug)}" aria-label="${esc(t.name)}"><img src="${img(t.img)}" ${cardImg(t.img)} alt="${esc(altOf(t.img))}" loading="lazy">
         <span class="chips"><span class="chip">${t.days} days</span><span class="chip">${CAT_LABEL[t.cat]}</span>${t.grade ? `<span class="chip">${ph(t.grade)}</span>` : ''}</span></a>
       <div class="reg">${esc(t.region)}</div>
       <h3><a href="${U.tour(t.slug)}">${esc(t.name)}</a></h3><p>${ph(t.summary)}</p>
       <a class="see" href="${U.tour(t.slug)}">See the journey →</a></article>`,
 
   post: p => `<article class="post-card rv" data-cat="${esc(p.cat)}">
-      <a class="pcard" href="${U.post(p.slug)}" aria-label="${esc(p.title)}"><img src="${img(p.img)}" alt="" loading="lazy"></a>
+      <a class="pcard" href="${U.post(p.slug)}" aria-label="${esc(p.title)}"><img src="${img(p.img)}" ${cardImg(p.img)} alt="${esc(altOf(p.img))}" loading="lazy"></a>
       <div class="post-meta"><span class="chip blue">${esc(p.cat)}</span>${p.mins} min read</div>
       <h3><a href="${U.post(p.slug)}">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p></article>`,
 
   sig: (t, i = 0) => `<article class="sig rv">
       <a class="sig-photo pcard" href="${U.tour(t.slug)}" aria-label="${esc(t.name)}">
-        <img src="${img(t.img)}" alt="" loading="lazy">
+        <img src="${img(t.img)}" ${cardImg(t.img)} alt="${esc(altOf(t.img))}" loading="lazy">
         <span class="sig-no">0${i + 1}</span>
         <span class="chip">Signature · ${t.days} days</span>
       </a>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import DiyBand from '../components/DiyBand.astro';
-import { S, C, R, I, U, esc, ph, img, waLink, mailLink, isPh } from '../lib/site.js';
+import { S, C, R, I, U, esc, ph, img, waLink, mailLink, isPh, imgSm } from '../lib/site.js';
 import { SHOW } from '../config.js';
 
 const sun = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
@@ -32,10 +32,10 @@ const two = n => String(n).padStart(2, '0');
 >
 
 <!-- To use a looping video instead of the photo, replace the .bg <img> with
-     <video class="layer bg" autoplay muted loop playsinline poster="/images/monks-hero.jpg"><source src="..." type="video/mp4"></video>
+     <video class="layer bg" autoplay muted loop playsinline poster="/images/monks-hero.webp"><source src="..." type="video/mp4"></video>
      and remove the .word and .fg layers. -->
 <header class="hero" id="top">
-  <img class="layer bg" src="/images/monks-hero.jpg" alt="Snow peaks of the eastern Himalaya behind dark ridges, with prayer flags on a rock" fetchpriority="high">
+  <img class="layer bg" src="/images/monks-hero.webp" alt="Snow peaks of the eastern Himalaya behind dark ridges, with prayer flags on a rock" fetchpriority="high">
   <div class="word" aria-hidden="true">Bhutan</div>
   <img class="layer fg" src="/images/monks-hero-fg.webp" alt="" aria-hidden="true">
   <Nav page="home" />
@@ -65,7 +65,7 @@ const two = n => String(n).padStart(2, '0');
         <a class="see" href={U.post('flying-into-paro')}>Read about the flight →</a>
       </div>
       <figure class="arrive-photo rv">
-        <div class="frame"><img src="/images/bloom-hero.jpg" alt="Snow-capped Jomolhari above brown Himalayan ridges" loading="lazy"></div>
+        <div class="frame"><img src="/images/bloom-hero.webp" srcset="/images/bloom-hero-640.webp 640w, /images/bloom-hero.webp 1280w" sizes="(max-width: 760px) 92vw, 45vw" alt="Snow-capped Jomolhari above brown Himalayan ridges" loading="lazy"></div>
         <figcaption>Jomolhari, 7,326 m, on Bhutan's border with Tibet</figcaption>
       </figure>
     </div>
@@ -84,7 +84,7 @@ const two = n => String(n).padStart(2, '0');
         <div class="mscroll" data-part={p.key}><article class={`moment${i % 2 ? ' flip' : ''}`}>
           <div class="m-photo rv">
             {p.items.map((e, k) => (
-              <div class="lay" style={k ? 'clip-path:polygon(0 140%,100% 100%,100% 100%,0 100%)' : undefined}><img src={img(e.img)} alt={k === 0 ? e.title : ''} loading="lazy" decoding="async"><i class="shade"></i></div>
+              <div class="lay" style={k ? 'clip-path:polygon(0 140%,100% 100%,100% 100%,0 100%)' : undefined}><img src={img(e.img)} srcset={`${imgSm(e.img)} 640w, ${img(e.img)} 1280w`} sizes="(max-width: 760px) 92vw, 48vw" alt={k === 0 ? e.title : ''} loading="lazy" decoding="async"><i class="shade"></i></div>
             ))}
             <span class="when"><Fragment set:html={p.icon} />{p.when}</span>
             <span class="m-cap"><span>{p.items[0].title}</span></span>
@@ -97,7 +97,7 @@ const two = n => String(n).padStart(2, '0');
             <ul class="m-list">
               {p.items.map((e, k) => (
                 <li><button type="button" data-i={k} data-title={e.title} aria-current={k === 0 ? 'true' : 'false'}>
-                  <img src={img(e.img)} alt="" loading="lazy">
+                  <img src={imgSm(e.img)} alt="" loading="lazy">
                   <span><b>{e.title}</b><small set:html={ph(e.line)} /></span>
                 </button></li>
               ))}
@@ -124,7 +124,7 @@ const two = n => String(n).padStart(2, '0');
         <p>We hire locally, choose family-run lodges, and return part of every booking to the communities and forests that make Bhutan what it is. <a class="see" href={U.about}>Our story →</a></p>
       </div>
       <div class="story-photo rv">
-        <figure class="pcard"><img src="/images/rev-3.jpg" alt="Young monks in red robes sitting together on a lawn" loading="lazy"><figcaption class="cap">A morning with the novice monks</figcaption></figure>
+        <figure class="pcard"><img src="/images/rev-3.webp" srcset="/images/rev-3-640.webp 640w, /images/rev-3.webp 1280w" sizes="(max-width: 760px) 92vw, 45vw" alt="Young monks in red robes sitting together on a lawn" loading="lazy"><figcaption class="cap">A morning with the novice monks</figcaption></figure>
       </div>
     </div>
     {/* Impact numbers hidden until the real figures are in (S.impact in src/data/site.js):
@@ -156,7 +156,7 @@ const two = n => String(n).padStart(2, '0');
 <section id="reviews" class="story-sec" aria-labelledby="r-h">
   <div class="wrap">
     <div class="revwrap rv">
-      <img src="/images/why.jpg" alt="" loading="lazy">
+      <img src="/images/why.webp" alt="" loading="lazy">
       <div class="lead" style="margin-bottom:clamp(30px,3vw,48px)"><span class="chap"><b>{two(nReviews)}</b>In their words</span><h2 class="h2" id="r-h">Letters from our guests</h2></div>
       {/* NOTE: names come from the old website and are unverified. Replace with real reviews before turning this on. */}
       <div class="revs" id="rev-grid" tabindex="0" aria-label="Guest reviews" set:html={S.reviews.map(R.review).join('')} />
@@ -193,7 +193,7 @@ const two = n => String(n).padStart(2, '0');
 <section id="plan" class="story-sec" aria-labelledby="plan-h">
   <div class="wrap">
     <div class="cta-block rv">
-      <img src="/images/dest-phobjikha.jpg" alt="" loading="lazy">
+      <img src="/images/dest-phobjikha.webp" alt="" loading="lazy">
       <div>
         <span class="chap" style="color:rgba(255,255,255,.8)"><b style="color:#9fd0ff">{two(nPlan)}</b>Your chapter</span>
         <h2 id="plan-h" style="margin-top:14px">Get a free, no-obligation trip plan</h2>

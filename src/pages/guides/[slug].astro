@@ -18,10 +18,10 @@ const personLd = named ? [{ '@context': 'https://schema.org', '@type': 'Person',
 <Base
   title={`${display}: ${plain(g.speciality)} guide in Bhutan | 555 Holidays`}
   description={`${named ? g.name : 'One of our local guides'}, a ${plain(g.speciality).toLowerCase()} guide with 555 Holidays in Bhutan.`}
-  image="/images/why.jpg"
+  image="/images/why.webp"
   jsonld={[...personLd, crumbsLd([['Home', '/'], ['Guides', `${U.about}#guides`], [display, U.guide(g.slug)]])]}
 >
-<PageHero img="/images/why.jpg" page="about" short crumbs={[['Guides', `${U.about}#guides`], [ph(g.name)]]} title={ph(g.name)} />
+<PageHero img="/images/why.webp" page="about" short crumbs={[['Guides', `${U.about}#guides`], [ph(g.name)]]} title={ph(g.name)} />
 
 <main id="main">
 <section style="padding-top:clamp(50px,5vw,80px)">

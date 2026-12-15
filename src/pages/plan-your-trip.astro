@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { S, R, I, U, img, ph, crumbsLd } from '../lib/site.js';
+import { S, R, I, U, img, ph, crumbsLd, imgSm } from '../lib/site.js';
 
 const P = S.planner;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -27,10 +27,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 <Base
   title="Design Your Own Bhutan Trip: Trip Planner | 555 Holidays"
   description="Plan your own private Bhutan journey: choose your dates, pace, valleys and experiences, and see a realistic plan with days and driving time as you go. Free, no-obligation."
-  image="/images/dest-phobjikha.jpg"
+  image="/images/dest-phobjikha.webp"
   jsonld={[crumbsLd([['Home', '/'], ['Tours', U.tours], ['Design your own', U.plan]])]}
 >
-<PageHero img="/images/dest-phobjikha.jpg" alt="The wide glacial Phobjikha valley" page="tours" crumbs={[['Tours', U.tours], ['Design your own']]}
+<PageHero img="/images/dest-phobjikha.webp" alt="The wide glacial Phobjikha valley" page="tours" crumbs={[['Tours', U.tours], ['Design your own']]}
   title="Design your own journey"
   sub="Choose what matters to you, and we'll show you a realistic, unhurried plan as you go. Then our team in Thimphu turns it into a full itinerary and an honest price." />
 
@@ -64,10 +64,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
           <legend><b>3</b>Which valleys would you like to see?</legend>
           <p class="hint">Every journey starts and ends in Paro, with time for the Tiger's Nest hike.</p>
           <div class="valleys">
-            <div class="valley fixed"><img src="/images/dest-paro.jpg" alt="" loading="lazy"><span><b>Paro</b><small>Arrival, Tiger's Nest · always included</small></span><i class="tick" aria-hidden="true">✓</i></div>
+            <div class="valley fixed"><img src="/images/dest-paro-640.webp" alt="" loading="lazy"><span><b>Paro</b><small>Arrival, Tiger's Nest · always included</small></span><i class="tick" aria-hidden="true">✓</i></div>
             {P.valleys.map(v => (
               <label class="valley"><input type="checkbox" name="valleys" value={v.key}>
-                <img src={img(v.img)} alt="" loading="lazy"><span><b>{v.name}</b><small>{v.note}</small></span><i class="tick" aria-hidden="true">✓</i></label>
+                <img src={imgSm(v.img)} alt="" loading="lazy"><span><b>{v.name}</b><small>{v.note}</small></span><i class="tick" aria-hidden="true">✓</i></label>
             ))}
           </div>
           <label class="flyback"><input type="checkbox" name="trek" value="yes"> Add a short trek: the Dagala trail, three days over Japhu La (4,185 m), camping with a full crew</label>

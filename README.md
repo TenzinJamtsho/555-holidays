@@ -6,7 +6,8 @@ Built with [Astro](https://astro.build): every page is generated as plain HTML a
 - **Tours, festivals, FAQ, journal, guides, reviews, offices:** `src/data/site.js`
 - **Page layouts:** `src/pages/` · shared pieces in `src/components/`
 - **Styles:** `public/assets/css/site.css` · interactions: `public/assets/js/ui.js`
-- Anything in `[SQUARE BRACKETS]` is a placeholder and shows highlighted in yellow.
+- Anything in `[SQUARE BRACKETS]` is a placeholder and shows highlighted in yellow. Hidden sections are listed in `HIDDEN.md`.
+- **Photos:** put the `.jpg` in `public/images/`, run `node scripts/optimize-images.mjs` (makes the `.webp` and `-640.webp` copies the pages use), and add a one-line description to `ALT` in `src/lib/site.js`.
 
 ## Run locally
 ```
