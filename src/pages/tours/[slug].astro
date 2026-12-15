@@ -61,7 +61,7 @@ const tripLd = {
             ? <ol class="timeline">{t.itinerary.map((d, i) => (
                 <li><span class="d">Day {i + 1}</span><h3>{d.t}</h3><p set:html={ph(d.d)} />{(d.o || d.drive) && <div class="o">{d.drive && <>Drive: {d.drive}{d.o && ' · '}</>}{d.o && <>Overnight: {d.o}</>}</div>}</li>
               ))}</ol>
-            : <p><Fragment set:html={ph('[DAY-BY-DAY ITINERARY]')} /> We'll send a full day-by-day plan with your quote, shaped around your dates.</p>}
+            : <p>We'll send a full day-by-day plan with your quote, shaped around your dates.</p>}
           <h2>What's included</h2>
           <ul class="ticks">{INCLUDED.map(x => <li>{x}</li>)}</ul>
           <h2>Not included</h2>

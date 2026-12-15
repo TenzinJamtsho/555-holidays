@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { S, R, I, U, esc, ph, isPh, plain, waLink, crumbsLd } from '../../lib/site.js';
+import { SHOW } from '../../config.js';
 
 export function getStaticPaths() {
+  if (!SHOW.guides) return [];   // guide pages are not built while hidden
   return S.guides.map(g => ({ params: { slug: g.slug }, props: { g } }));
 }
 const { g } = Astro.props;

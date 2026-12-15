@@ -71,7 +71,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
             ))}
           </div>
           <label class="flyback"><input type="checkbox" name="trek" value="yes"> Add a short trek: the Dagala trail, three days over Japhu La (4,185 m), camping with a full crew</label>
-          <label class="flyback" id="flyback" hidden><input type="checkbox" name="fly" value="yes" checked> Fly back from Bumthang to Paro instead of two days' driving <span set:html={ph('[CONFIRM FLIGHT SCHEDULE]')} /></label>
+          <label class="flyback" id="flyback" hidden><input type="checkbox" name="fly" value="yes" checked> Fly back from Bumthang to Paro instead of two days' driving{/* [CONFIRM FLIGHT SCHEDULE] */}</label>
         </fieldset>
 
         <fieldset class="step rv">
@@ -102,7 +102,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
             <button class="btn btn-dark" type="submit" value="email"><Fragment set:html={I.mail} />Send by email</button>
           </div>
           <div class="form-msg" role="status"></div>
-          <p class="form-fine" set:html={ph('Free and no-obligation. We reply personally with a day-by-day plan and an itemised price, usually within [XX] hours.')} />
+          <p class="form-fine" set:html={ph('Free and no-obligation. We reply personally with a day-by-day plan and an itemised price, usually within a day.')} />{/* was: usually within [XX] hours */}
         </fieldset>
       </form>
 

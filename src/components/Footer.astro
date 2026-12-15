@@ -1,4 +1,5 @@
 ---
+import { SHOW } from '../config.js';
 import { S, C, I, U, esc, ph, waLink } from '../lib/site.js';
 const year = new Date().getFullYear();
 ---
@@ -25,7 +26,7 @@ const year = new Date().getFullYear();
         <li><a href={`${U.tours}#trek`}>Treks</a></li>
         <li><a href={U.festivals}>Festival calendar</a></li>
         <li><a href="/#experiences">Moments to live</a></li>
-        <li><a href={`${U.about}#guides`}>Our guides</a></li>
+        {SHOW.guides && <li><a href={`${U.about}#guides`}>Our guides</a></li>}
       </ul></div>
       <div><h4>Plan</h4><ul>
         <li><a href={U.info}>Travel info</a></li>
@@ -43,7 +44,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="fbot">
       <span>© {year} {C.name} · {C.domain} · Licence <Fragment set:html={ph(C.licence)} /></span>
-      <span><a href={`${U.faq}#planning-cost`}>Terms &amp; Conditions <Fragment set:html={ph('[ADD PAGE]')} /></a> | <a href="#">Privacy Policy <Fragment set:html={ph('[ADD PAGE]')} /></a></span>
+      {SHOW.legal && <span><a href={`${U.faq}#planning-cost`}>Terms &amp; Conditions <Fragment set:html={ph('[ADD PAGE]')} /></a> | <a href="#">Privacy Policy <Fragment set:html={ph('[ADD PAGE]')} /></a></span>}
     </div>
     <details class="credits"><summary>Photo credits</summary><ul>
       {S.credits.map(c => <li>{c[0]}: <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}`} target="_blank" rel="noopener">{c[1]}</a>, {c[2]}</li>)}

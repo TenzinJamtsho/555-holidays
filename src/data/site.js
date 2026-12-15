@@ -46,7 +46,7 @@ export const SITE = {
     { title: "Traditional craft workshop", time: "midday", tag: "Craft", img: "exp-craft",
       line: "Sit at a loom or a thangka easel with the artisans keeping these crafts alive." },
     { title: "Thimphu after dark", time: "night", tag: "Nightlife", img: "exp-night",
-      line: "Live-music bars, a traditional drayang show and late-night momos in the capital. [CONFIRM VENUES YOU RECOMMEND]" },
+      line: "Live-music bars, a traditional drayang show and late-night momos in the capital." /* [CONFIRM VENUES YOU RECOMMEND] */ },
     { title: "Stargazing in the high valleys", time: "night", tag: "Nature", img: "exp-stars",
       line: "Far from city lights, we find you a dark meadow, a warm blanket and a flask of butter tea." },
     { title: "Rafting below Punakha Dzong", time: "midday", tag: "Adventure", img: "exp-raft",
@@ -104,7 +104,7 @@ export const SITE = {
       region: "Paro · Thimphu · Punakha · Phobjikha · Bumthang",
       tagline: "From the western valleys to Bhutan's spiritual heartland.",
       summary: "Go beyond the west into the glacial Phobjikha valley and the four sacred valleys of Bumthang. We break the long road east with stays of two or three nights, and fly back from Bumthang instead of retracing two days of driving.",
-      highlights: ["Phobjikha valley and the black-necked cranes (winter)", "Bumthang's oldest temples and the Burning Lake", "Trongsa Dzong on the road east", "A short flight back from Bumthang [CONFIRM FLIGHT SCHEDULE]"],
+      highlights: ["Phobjikha valley and the black-necked cranes (winter)", "Bumthang's oldest temples and the Burning Lake", "Trongsa Dzong on the road east", "A short flight back from Bumthang" /* [CONFIRM FLIGHT SCHEDULE] */],
       valleys: ["thimphu", "punakha", "phobjikha", "bumthang"],
       moments: ["Morning at the farmers market", "Archery with locals", "Farmhouse home-kitchen cooking", "Butter-lamp offering with a monk", "Hot-stone bath (dotsho)", "Stargazing in the high valleys", "Sunrise hike to Tiger's Nest"],
       itinerary: [
@@ -117,7 +117,7 @@ export const SITE = {
         { t: "The road east to Bumthang", d: "The one long day, broken with lunch and a visit to Trongsa Dzong.", o: "Bumthang", drive: "about 6 hrs, with stops" },
         { t: "Bumthang's sacred valleys", d: "Jambay Lhakhang, Kurjey Lhakhang and Tamshing, then a butter-lamp offering.", o: "Bumthang" },
         { t: "A slow day in Bumthang", d: "The Burning Lake, Ura village, and a hot-stone bath.", o: "Bumthang" },
-        { t: "Fly back to Paro", d: "A short domestic flight saves two days on the road. [CONFIRM FLIGHT SCHEDULE] Afternoon at leisure in Paro.", o: "Paro" },
+        { t: "Fly back to Paro", d: "A short domestic flight saves two days on the road. Afternoon at leisure in Paro." /* [CONFIRM FLIGHT SCHEDULE] */, o: "Paro" },
         { t: "Tiger's Nest at sunrise", d: "The cliffside monastery before the crowds.", o: "Paro" },
         { t: "Departure", d: "Transfer to Paro International Airport.", o: "" }
       ] },
@@ -181,12 +181,14 @@ export const SITE = {
         { t: "Tiger's Nest", d: "Hike to Taktsang and visit Drukgyal Dzong.", o: "Paro" },
         { t: "Departure", d: "Drop-off at Paro airport two hours before your flight.", o: "" }
       ] },
+    /* DRAFT description and highlights, written in Dec 2026 to replace placeholders. Check with the team. */
     { slug: "wonderful-west-bhutan", name: "Wonderful West Bhutan", cat: "cultural", days: 7, nights: 6, region: "Western Bhutan", img: "gal-2",
-      summary: "[TOUR DESCRIPTION: the old site's page for this tour could not be read]",
-      highlights: ["[HIGHLIGHT]", "[HIGHLIGHT]", "[HIGHLIGHT]"] },
+      summary: "A week in the western valleys: Thimphu's dzongs and weekend market, the drive over Dochula Pass to Punakha Dzong where two rivers meet, a day over Chele La into the quiet Haa valley, and the hike to Tiger's Nest to finish.",
+      highlights: ["Punakha Dzong and Dochula Pass", "The Haa valley over Chele La (3,899 m)", "The hike to Tiger's Nest"] },
     { slug: "central-bhutan-impression", name: "Central Bhutan Impression", cat: "cultural", days: 9, nights: 8, region: "Trongsa · Bumthang · Phobjikha", img: "dest-bumthang", featured: true,
-      summary: "[TOUR DESCRIPTION: the old site's page for this tour could not be read]",
-      highlights: ["[HIGHLIGHT]", "[HIGHLIGHT]", "[HIGHLIGHT]"] },
+      /* DRAFT description and highlights. Check with the team. */
+      summary: "Beyond the west into Bhutan's heartland: the wide glacial valley of Phobjikha, Trongsa Dzong guarding the old road between east and west, and the ancient temples of Bumthang, with Thimphu, Punakha and Paro along the way.",
+      highlights: ["Phobjikha valley and Gangtey Monastery", "Trongsa Dzong and its watchtower museum", "Jambay and Kurjey Lhakhang in Bumthang"] },
 
     { slug: "thimphu-festival-tour", name: "Thimphu Festival Tour", cat: "festival", days: 8, region: "Thimphu", img: "pkg-festival",
       summary: "Bhutan's largest and best-loved tshechu, usually in September or October (10–12 October in 2027). Locals wear their finest silk and share elaborate picnics, and you can join the Drupchen beforehand. Book about six months ahead.",
@@ -221,10 +223,10 @@ export const SITE = {
         { t: "Tiger's Nest", d: "Taktsang (about 800 m above the valley), Kichu Lhakhang and Drukgyal Dzong.", o: "Paro" },
         { t: "Departure", d: "Transfer to Paro airport.", o: "" }
       ] },
-    { slug: "jumolhari-base-camp-trek", name: "Jumolhari Base Camp Trek", cat: "trek", days: 10, region: "Paro", img: "bloom-hero", grade: "[GRADE]",
-      summary: "[TOUR DESCRIPTION: the old site's page for this tour could not be read]", highlights: ["Jomolhari (7,326 m)", "[HIGHLIGHT]"] },
-    { slug: "druk-path-trek", name: "Druk Path Trek", cat: "trek", days: 11, region: "Paro → Thimphu", img: "why", grade: "[GRADE]",
-      summary: "[TOUR DESCRIPTION: the old site's page for this tour could not be read]", highlights: ["[HIGHLIGHT]", "[HIGHLIGHT]"] },
+    { slug: "jumolhari-base-camp-trek", name: "Jumolhari Base Camp Trek", cat: "trek", days: 10, region: "Paro", img: "bloom-hero", grade: "Moderate–Challenging",   /* DRAFT grade, description and highlights. Check with the trekking team. */
+      summary: "Follow the Paro valley upstream from Drukgyal Dzong, through forest and past yak herders' camps, to Jangothang, the base camp beneath Jomolhari at about 4,080 m. A rest day there allows day hikes towards glacial lakes before the walk back, with cultural days in Paro and Thimphu either side.", highlights: ["Jomolhari (7,326 m)", "Jangothang base camp, about 4,080 m", "Yak herders' camps and high pastures"] },
+    { slug: "druk-path-trek", name: "Druk Path Trek", cat: "trek", days: 11, region: "Paro → Thimphu", img: "why", grade: "Moderate",   /* DRAFT grade, description and highlights. Check with the trekking team. */
+      summary: "The classic high trail between Paro and Thimphu: several days over ridges and past glacial lakes, camping beside yak pastures, then dropping down past Phajoding Monastery into Thimphu. Cultural days in Paro, Thimphu and Punakha complete the journey.", highlights: ["High glacial lakes such as Jimilang Tsho", "Phajoding Monastery above Thimphu", "Himalayan views on a clear day"] },
     { slug: "dagala-trek", name: "Dagala Trek", cat: "trek", days: 3, nights: 2, region: "Thimphu district", img: "about-2", grade: "Easy–Moderate",
       summary: "About 25 km from Genekha to Chamgang, crossing Japhu La (4,185 m) with views of the northern Himalayan range.",
       highlights: ["Japhu La (4,185 m)", "Tshotshekha village", "Two nights camping"],
@@ -233,25 +235,25 @@ export const SITE = {
         { t: "Tueshi → Shungkula", d: "10 km, about 5 hrs, over Japhu La (4,185 m).", o: "Camp, 3,500 m" },
         { t: "Shungkula → road head", d: "6 km, about 3 hrs, descending to Chamgang.", o: "" }
       ] },
-    { slug: "bumthang-cultural-trek", name: "Bumthang Cultural Trek", cat: "trek", days: 3, nights: 2, region: "Bumthang", img: "pkg-adventure", grade: "[GRADE]",
-      summary: "[TOUR DESCRIPTION: the old site's page for this tour could not be read]", highlights: ["[HIGHLIGHT]"] },
-    { slug: "bumdra-trek", name: "Bumdra Trek", cat: "trek", days: 2, nights: 1, region: "Paro", img: "rev-1", grade: "[GRADE]",
-      summary: "An overnight ridge-top camp above Tiger's Nest in Paro. [FULL DESCRIPTION]", highlights: ["Ridge-top camp", "Tiger's Nest from above"] }
+    { slug: "bumthang-cultural-trek", name: "Bumthang Cultural Trek", cat: "trek", days: 3, nights: 2, region: "Bumthang", img: "pkg-adventure", grade: "Easy–Moderate",   /* DRAFT grade, description and highlights. Check with the trekking team. */
+      summary: "A gentle walk through Bumthang's farmland and forest, linking villages and temples few visitors see: from Ngang Lhakhang, the Swan Temple, over Phephe La (about 3,350 m) to the Ugyen Chholing palace museum in the Tang valley.", highlights: ["Ngang Lhakhang, the Swan Temple", "Phephe La pass, about 3,350 m", "Ugyen Chholing palace museum"] },
+    { slug: "bumdra-trek", name: "Bumdra Trek", cat: "trek", days: 2, nights: 1, region: "Paro", img: "rev-1", grade: "Moderate",   /* DRAFT grade and description. Check with the trekking team. */
+      summary: "An overnight ridge-top camp above Tiger's Nest in Paro. Climb through blue pine and rhododendron forest past Sang Choekor Monastery to the Bumdra meadow, about 3,800 m, for a night beneath the stars, then walk down past cliffside temples to Tiger's Nest.", highlights: ["Ridge-top camp", "Tiger's Nest from above", "Sang Choekor Monastery"] }
   ],
 
   /* ---------- Upcoming festival departures (data/festivals.ts) ----------
      Festival dates follow the lunar calendar. Replace [DATES] with the
      official calendar for the year. "usual" is the usual season only.   */
   festivals: [
-    { slug: "trongsa-tshechu", name: "Trongsa Tshechu", place: "Trongsa Dzong", usual: "December – January", dates: "[DEC 2026 / JAN 2027 DATES]", days: "Tailor-made", tour: null, img: "gal-4", group: "Private" },
+    { slug: "trongsa-tshechu", name: "Trongsa Tshechu", place: "Trongsa Dzong", usual: "December – January", dates: "Dates to be announced" /* [DEC 2026 / JAN 2027 DATES] */, days: "Tailor-made", tour: null, img: "gal-4", group: "Private" },
     { slug: "punakha-drubchen-tshechu", name: "Punakha Drubchen & Tshechu", start: "2027-02-13", end: "2027-02-18", place: "Punakha Dzong", usual: "February – March", dates: "13 – 18 Feb 2027", days: "7 days", tour: "punakha-festival-tour", img: "dest-punakha", group: "Private" },
     { slug: "paro-tshechu", name: "Paro Tshechu", start: "2027-03-18", end: "2027-03-22", place: "Rinpung Dzong, Paro", usual: "March – April", dates: "18 – 22 Mar 2027", days: "10 days", tour: "paro-festival-tour", img: "rev-2", group: "Private" },
     { slug: "rhododendron-festival", name: "Rhododendron Festival", start: "2027-04-22", end: "2027-04-23", place: "Lamperi Botanical Park, near Dochula", usual: "April", dates: "22 – 23 Apr 2027", days: "Tailor-made", tour: null, img: "fest-rhodo", group: "Private" },
     { slug: "ura-yakchoe", name: "Ura Yakchoe", start: "2027-04-18", end: "2027-04-22", place: "Ura, Bumthang", usual: "April – May", dates: "18 – 22 Apr 2027", days: "Tailor-made", tour: null, img: "dest-bumthang", group: "Private" },
     { slug: "nimalung-tshechu", name: "Nimalung Tshechu", start: "2027-06-12", end: "2027-06-14", place: "Chhume, Bumthang", usual: "June – July", dates: "12 – 14 Jun 2027", days: "11 days", tour: "nimalung-festival-tour", img: "pkg-cultural", group: "Private" },
-    { slug: "thimphu-tshechu", name: "Thimphu Tshechu", start: "2027-10-10", end: "2027-10-12", place: "Tashichho Dzong, Thimphu", usual: "September – October", dates: "10 – 12 Oct 2027", days: "8 days", tour: "thimphu-festival-tour", img: "pkg-festival", group: "[SMALL GROUP · MAX X] or Private" },
+    { slug: "thimphu-tshechu", name: "Thimphu Tshechu", start: "2027-10-10", end: "2027-10-12", place: "Tashichho Dzong, Thimphu", usual: "September – October", dates: "10 – 12 Oct 2027", days: "8 days", tour: "thimphu-festival-tour", img: "pkg-festival", group: "Private" /* was "[SMALL GROUP · MAX X] or Private" */ },
     { slug: "jomolhari-mountain-festival", name: "Jomolhari Mountain Festival", start: "2027-10-14", end: "2027-10-15", place: "Dangochong, Jigme Dorji National Park", usual: "Mid-October", dates: "14 – 15 Oct 2027", days: "Highland journey · tailor-made", tour: null, img: "gal-1", group: "Private" },
-    { slug: "royal-highland-festival", name: "Royal Highland Festival", place: "Laya, Gasa", usual: "Late October", dates: "23 – 24 Oct [CONFIRM 2027]", days: "Highland journey · tailor-made", tour: null, img: "fest-laya", group: "Private" }
+    { slug: "royal-highland-festival", name: "Royal Highland Festival", place: "Laya, Gasa", usual: "Late October", dates: "Late October · 2027 dates to be announced" /* was "23 – 24 Oct [CONFIRM 2027]" */, days: "Highland journey · tailor-made", tour: null, img: "fest-laya", group: "Private" }
   ],
 
   /* ---------- Guides (data/guides.ts) ---------- */
@@ -296,9 +298,9 @@ export const SITE = {
     { group: "Planning & cost", home: true, q: "How much does a trip cost?",
       a: "It depends on the length of your trip, the season, how many of you are travelling and where you'd like to stay. Every quote is all-inclusive: the Sustainable Development Fee (USD 100 per adult per night), hotels, all meals, your licensed guide, and a private vehicle with driver. Not included: international flights, the USD 40 visa fee, drinks, entry fees, tips and travel insurance. Tell us your plans and we'll send an exact, itemised quote, free and with no obligation." },
     { group: "Planning & cost", home: true, q: "What if I need to cancel?",
-      a: "Eligible trips can be cancelled free of charge up to 56 days before departure, and deposits can be moved to a new date. [LINK TO FULL TERMS & CONDITIONS]" },
+      a: "Eligible trips can be cancelled free of charge up to 56 days before departure, and deposits can be moved to a new date. We'll explain the full terms with your quote." /* [LINK TO FULL TERMS & CONDITIONS] */ },
     { group: "Planning & cost", q: "How do I pay?",
-      a: "The visa fee and Sustainable Development Fee are paid when the visa application is submitted, and they are refunded (less bank charges) if your trip is cancelled or shortened. For the rest of your trip we'll explain our payment terms with your quote. [CONFIRM YOUR DEPOSIT & PAYMENT TERMS] If you pay by international card, tell your bank first: some banks block payments to Bhutan." },
+      a: "The visa fee and Sustainable Development Fee are paid when the visa application is submitted, and they are refunded (less bank charges) if your trip is cancelled or shortened. For the rest of your trip we'll explain our payment terms with your quote. If you pay by international card, tell your bank first: some banks block payments to Bhutan." },   /* [CONFIRM YOUR DEPOSIT & PAYMENT TERMS] */
     { group: "Planning & cost", q: "Can I change the itinerary?",
       a: "Yes. Every trip is private and planned around you, and itineraries stay flexible on the road, especially for small groups." },
     { group: "Planning & cost", q: "Can I travel in Bhutan independently?",
@@ -314,7 +316,7 @@ export const SITE = {
     { group: "On the trip", home: true, q: "When is the best time to visit?",
       a: "Bhutan is a year-round destination. Autumn (late September to November) brings bright, sunny days and festival season; spring (March to mid-April) is when nature is in full bloom; winter (late November to March) is crisp and clear, with the black-necked cranes in Phobjikha; and the monsoon (late June to September) is green and quiet, though landslides can disrupt roads." },
     { group: "On the trip", home: true, q: "Is Bhutan safe for solo and women travellers?",
-      a: "Bhutan is a very safe country to travel in, and you're never on your own: your licensed guide and driver are with you throughout the trip. Solo travellers and women travelling alone are very welcome, and we can arrange a female guide on request. [CONFIRM FEMALE GUIDE AVAILABILITY]" },
+      a: "Bhutan is a very safe country to travel in, and you're never on your own: your licensed guide and driver are with you throughout the trip. Solo travellers and women travelling alone are very welcome, and we can arrange a female guide on request." /* [CONFIRM FEMALE GUIDE AVAILABILITY] */ },
     { group: "On the trip", q: "What is the food like?",
       a: "Hotel menus are usually set by the chef and change daily. Expect Bhutanese dishes like ema datshi (chillies and cheese) alongside milder options. Tell us about any dietary needs and we'll pass them on." },
     { group: "On the trip", q: "Should I tip?",

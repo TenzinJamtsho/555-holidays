@@ -1,4 +1,5 @@
 ---
+import { SHOW } from '../config.js';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
@@ -55,12 +56,14 @@ import { S, C, R, U, crumbsLd } from '../lib/site.js';
   </div>
 </section>
 
+{SHOW.guides && (
 <section id="guides">
   <div class="wrap">
     <div class="lead rv"><span class="label">The people you'll travel with</span><h2 class="h2">Our guides</h2></div>
     <div class="guides" set:html={S.guides.map(R.guide).join('')} />
   </div>
 </section>
+)}
 
 <section id="offices" aria-labelledby="off-h">
   <div class="wrap">
