@@ -146,10 +146,9 @@ export const R = {
       <div class="ans" id="${pre}${i}" role="region" aria-labelledby="${pre}q${i}"><div><p>${ph(f.a)}</p></div></div></div>`,
 
   trust: () => {
-    const icons = [I.shield, I.users, I.flag, I.owl];
-    return S.trust.map((t, i) => {
+    return S.trust.map(t => {
       const live = !isPh(t.url);
-      return `<a href="${live ? t.url : '#'}"${live ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${icons[i]}</span><span><b>${ph(t.name)}</b><small>${ph(t.sub)}</small></span></a>`;
+      return `<a href="${live ? t.url : '#'}"${live ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${I[t.icon] || I.shield}</span><span><b>${ph(t.name)}</b>${t.sub ? `<small>${ph(t.sub)}</small>` : ''}</span></a>`;
     }).join('');
   },
 };

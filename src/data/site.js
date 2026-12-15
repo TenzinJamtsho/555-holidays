@@ -284,10 +284,11 @@ export const SITE = {
 
   /* ---------- Trust strip ---------- */
   trust: [
-    { name: "Licensed tour operator", sub: "Licence No. 6013293", url: "https://www.bhutan.travel" },
-    { name: "ABTO member", sub: "[VERIFY MEMBERSHIP]", url: "https://www.abto.org.bt" },
-    { name: "Guide Association of Bhutan", sub: "[VERIFY]", url: "https://www.gab.org.bt" },
-    { name: "TripAdvisor", sub: "[RATING / AWARD]", url: "[TRIPADVISOR URL]" }
+    { name: "Licensed tour operator", sub: "Licence No. 6013293", url: "https://www.bhutan.travel", icon: "shield" },
+    { name: "Guide Association of Bhutan", url: "https://www.gab.org.bt", icon: "flag" },
+    /* Hidden for now, add back when ready:
+    { name: "ABTO member", sub: "Association of Bhutanese Tour Operators", url: "https://www.abto.org.bt", icon: "users" },
+    { name: "TripAdvisor", sub: "[RATING / AWARD]", url: "[TRIPADVISOR URL]", icon: "owl" } */
   ],
 
   /* ---------- FAQ (home shows the ones marked home:true) ---------- */

@@ -120,7 +120,8 @@ const reviewsLive = !isPh(C.googleReviewsUrl);
         <figure class="pcard"><img src="/images/rev-3.jpg" alt="Young monks in red robes sitting together on a lawn" loading="lazy"><figcaption class="cap">A morning with the novice monks</figcaption></figure>
       </div>
     </div>
-    <div class="numbers rv">{S.impact.map(s => <div><b set:html={ph(s.num)} /><small set:html={ph(s.label)} /></div>)}</div>
+    {/* Impact numbers hidden until the real figures are in (S.impact in src/data/site.js):
+    <div class="numbers rv">{S.impact.map(s => <div><b set:html={ph(s.num)} /><small set:html={ph(s.label)} /></div>)}</div> */}
   </div>
 </section>
 
@@ -151,7 +152,9 @@ const reviewsLive = !isPh(C.googleReviewsUrl);
       <div class="revs" id="rev-grid" tabindex="0" aria-label="Guest reviews" set:html={S.reviews.map(R.review).join('')} />
       <div class="dots" id="rev-dots" aria-hidden="true">{S.reviews.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
       <div class="rev-foot">
-        <span class="label" set:html={`${ph(C.rating)} average from ${ph(C.reviewCount)} reviews on Google &amp; TripAdvisor`} />
+        {/* Rating line hidden until Google / TripAdvisor are connected:
+        <span class="label" set:html={`${ph(C.rating)} average from ${ph(C.reviewCount)} reviews on Google &amp; TripAdvisor`} /> */}
+        <span></span>
         {reviewsLive
           ? <a class="outline" href={C.googleReviewsUrl} target="_blank" rel="noopener">Read more reviews</a>
           : <a class="outline" href="#">Read more reviews <Fragment set:html={ph(C.googleReviewsUrl)} /></a>}

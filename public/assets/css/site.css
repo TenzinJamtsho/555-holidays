@@ -228,7 +228,7 @@ section{position:relative;padding-top:clamp(80px,9vw,140px)}
 .dots i.on{width:22px;border-radius:6px;background:var(--navy)}
 
 /* ---------- 8. trust ---------- */
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,max-content));justify-content:center;column-gap:clamp(30px,6vw,90px);row-gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
 .trust a{display:flex;align-items:center;gap:12px;color:#5d6b7c;transition:color .2s}
 .trust a:hover{color:var(--blue)}
 .trust .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
@@ -433,7 +433,6 @@ a.ccard:hover{border-color:var(--blue)}
   .story>.label{grid-column:1/-1}
   .impact{grid-template-columns:1fr 1fr}
   .fgrid{grid-template-columns:1fr 1fr}
-  .trust{grid-template-columns:1fr 1fr}
   .tour-layout,.info-layout{grid-template-columns:1fr}
   .side,.toc{position:static}
   .toc{display:flex;flex-wrap:wrap;gap:6px;border:0}
