@@ -1,0 +1,12 @@
+// Cloudflare hosting settings. The site is plain static files: `npm run build`
+// writes them to dist/, and Cloudflare serves that folder as it is.
+{
+  "name": "555holidays",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /tours and /tours/ both work; unknown addresses show our 404 page
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
