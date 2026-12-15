@@ -17,7 +17,10 @@ let files = 0, links = 0;
 for (const file of walk('dist').filter(f => f.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
   // href="/..." src="/..." action="/..." but not protocol-relative "//"
-  const out = html.replace(/\b(href|src|action)="\/(?!\/)/g, (m, attr) => { links++; return `${attr}="${base}`; });
+  let out = html.replace(/\b(href|src|action)="\/(?!\/)/g, (m, attr) => { links++; return `${attr}="${base}`; });
+  // srcset="/a.webp 640w, /b.webp 1280w": every URL in the list
+  out = out.replace(/\bsrcset="([^"]*)"/g, (m, list) =>
+    `srcset="${list.replace(/(^|,\s*)\/(?!\/)/g, (x, sep) => { links++; return sep + base; })}"`);
   if (out !== html) { writeFileSync(file, out); files++; }
 }
 console.log(`Prefixed ${links} links in ${files} pages with ${base}`);
